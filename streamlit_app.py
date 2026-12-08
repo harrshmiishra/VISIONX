@@ -5,9 +5,9 @@ from pathlib import Path
 import streamlit as st
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from ml.inference.engine import inspect
+from engine import inspect
 
-os.environ.setdefault("PATCHCORE_WEIGHTS", "weights/patchcore.pt")
+os.environ.setdefault("PATCHCORE_WEIGHTS", "patchcore.pt")
 
 @st.cache_resource
 def inference_lock():
@@ -20,7 +20,7 @@ upload = st.file_uploader("Upload a surface photo, or try the sample below", typ
 if upload is not None and upload.size > 10 * 1024**2:
     st.error("Choose an image under 10 MiB.")
     st.stop()
-source = upload if upload is not None else Path("examples/surface.jpg")
+source = upload if upload is not None else Path("surface.jpg")
 try:
     with Image.open(source, formats=["JPEG", "PNG", "WEBP"]) as opened:
         if opened.width * opened.height > 16_000_000:

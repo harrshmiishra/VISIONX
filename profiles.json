@@ -1,0 +1,23 @@
+{
+  "commutator": {
+    "review_conf": 0.028398601338267326,
+    "accept_conf": 0.05679720267653465,
+    "allow_auto_pass": false,
+    "major_area": 0.015,
+    "critical_area": 0.08,
+    "fail_levels": [
+      "Major",
+      "Critical"
+    ],
+    "penalty": {
+      "Minor": 5,
+      "Moderate": 15,
+      "Major": 35,
+      "Critical": 70
+    },
+    "category_defaults": {
+      "surface_defect": "Moderate"
+    },
+    "anomaly_threshold": 0.5
+  }
+}
